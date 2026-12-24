@@ -85,15 +85,15 @@ async def card_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_photo(photo=card_image, caption="🎲 የእርስዎ የቢንጎ ካርቴላ ይኸውልዎት! መልካም ዕድል!")
 
 if __name__ == '__main__':
-    # 🔴 የእርስዎን የቴሌግራም ቦት ቶከን በቀጥታ ከዚህ በታች ባለው Quotation ውስጥ ያስገቡ
-    TOKEN = "የእርስዎን_ቦት_ቶከን_እዚህ_ውስጥ_ያድርጉ"
-    
-    if not TOKEN or TOKEN == "የእርስዎን_ቦት_ቶከን_እዚህ_ውስጥ_ያድርጉ":
-8875481705:AAGg09K0SL80r9yTS31rZ09KY0TZM_ASA7k
+    TOKEN = os.getenv("BOT_TOKEN")
+
+    if not TOKEN:
+        raise ValueError("BOT_TOKEN is missing")
+
     application = ApplicationBuilder().token(TOKEN).build()
 
     application.add_handler(CommandHandler('start', start))
     application.add_handler(CommandHandler('card', card_command))
 
-    print("ቦቱ በስራ ላይ ነው...")
+    print("MESFIN BINGO Bot is running...")
     application.run_polling()
